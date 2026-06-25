@@ -1,0 +1,1 @@
+[Repository](https://github.com/spinningrachel/career-engine) · [Download the plugin](https://raw.githubusercontent.com/spinningrachel/career-engine/main/career-engine.plugin) · [Report an issue](https://github.com/spinningrachel/career-engine/issues)
