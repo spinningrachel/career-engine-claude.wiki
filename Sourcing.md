@@ -6,7 +6,7 @@ The Sourcing pipeline finds open roles across job boards and LinkedIn, scores th
 /career-engine:source-open-roles
 ```
 
-Roles you accept are added to Notion with Status `Hold`. No CV or letter writing happens at this stage.
+Roles you accept are added to Notion with Status `Needs Research`. No CV or letter writing happens at this stage.
 
 ## How it works
 

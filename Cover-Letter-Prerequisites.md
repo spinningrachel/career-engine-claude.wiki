@@ -1,10 +1,10 @@
 # Cover Letter Prerequisites
 
-The cover letter pipeline will not run without `Why I Want This Role` filled in the role's Notion row. This is a hard gate — the letter-writer never generates motivation on your behalf.
+**`Why I Want This Role` is no longer a hard gate.** The letter-writer's primary content source is the **Motivation Bank** — a running table of your own verbatim words, built up over time from prior `Why I Want This Role` entries — not the Notion field on its own. The pipeline always attempts a letter; a **Sufficiency Gate** inside the letter-writer decides, per role, whether it has enough real material (from `Why I Want This Role` when present, or role-matched Motivation Bank entries when it isn't) to write from. Only when neither source has anything usable does it skip the letter for that role — and even then, that's the letter-writer's call, never a pre-emptive check upstream.
 
 ## What "good" looks like
 
-Good content is specific: your actual reaction when you read the JD, what you noticed, what excited you, what connected to something you have done or want to do. A few sentences is enough.
+Good content is specific: your actual reaction when you read the JD, what you noticed, what excited you, what connected to something you have done or want to do. A few sentences is enough, and it doesn't have to be filled in for every single role — the Motivation Bank fills the gap for roles where you haven't written anything.
 
 **Examples that work:**
 - "The thing that grabbed me was that they're building agentic SecOps — I spent two years marketing exactly this layer and I've been watching this space evolve."
@@ -15,11 +15,12 @@ Good content is specific: your actual reaction when you read the JD, what you no
 - "I'm excited about this opportunity."
 - "This company does interesting work."
 
-## What happens when it's empty
+## What happens when `Why I Want This Role` is empty
 
-- **New Application pipeline:** cover letter step is skipped; CV only is delivered; skip is logged.
-- **Edit pipeline** with `Edit type = Letter` or `Both`: the role is excluded from the edit run with a log message.
-- **`--write-letter` mode:** the letter-writer will ask you to provide this content before proceeding.
-- **`--now` mode:** the pipeline asks you in chat before Step 5; if you decline, CV only is delivered.
+The letter-writer still runs. It writes from role-matched Motivation Bank entries if a genuine opener is possible from them; only if neither `Why I Want This Role` nor any relevant Motivation Bank entry has usable material does it skip the letter for that role (CV only delivered, skip logged with the writer's own reason).
 
-**This field is set manually by you in Notion.** No pipeline agent ever writes to it.
+- **New Application pipeline:** letter-writer always runs; CV-only delivery only happens on an actual Sufficiency Gate skip.
+- **Edit pipeline** with `Edit type = Letter` or `Both`: same — the letter-writer decides write-or-skip; the role is not pre-excluded for an empty field.
+- **`--write-letter` mode / `--now` mode:** same Sufficiency Gate applies; you're only prompted if the writer genuinely has nothing to work with.
+
+**This field is set manually by you in Notion; no pipeline agent ever writes to it.** The Motivation Bank, by contrast, is grown automatically — the pipeline promotes durable, well-written `Why I Want This Role` content into it after a role completes, so future roles with no notes of their own still draw on your real voice.

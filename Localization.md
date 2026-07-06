@@ -6,7 +6,7 @@ The localization agent translates structure and content exactly — it does not 
 
 ## Hebrew and other RTL languages
 
-RTL output requires a dedicated RTL-configured `.dotx` template. Setup prompts you to configure this if your second language is RTL (Hebrew, Arabic, Persian/Farsi, Urdu, or others). The Hebrew templates (`cvHe.dotx`, `he-letter.dotx`) live in `word_templates_path` (configured in setup). If `word_templates_path` is empty, Hebrew export is skipped and noted in the run summary.
+RTL output requires a dedicated RTL-configured template. Setup copies this in if your second language is RTL (Hebrew, Arabic, Persian/Farsi, Urdu, or others). The Hebrew templates — `cvHe.dotm` (note the `.dotm` extension, not `.dotx`) and `he-letter.dotx` — resolve by fixed filename from `${CAREER_DATA}/references/templates/`; there's no config key to set. If either file is missing, Hebrew export is skipped and noted in the run summary.
 
 ## Output files
 

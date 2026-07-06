@@ -5,7 +5,7 @@ The application pipeline processes roles through a sequence of stages, each hand
 ## Status flow
 
 ```
-Hold ──intake──▶ Researched ──you decide──▶ Interested ──New Application / Edit──▶ CV Ready for Review
+Needs Research ──intake──▶ Researched ──you decide──▶ Interested ──New Application / Edit──▶ CV Ready for Review
                                                   ▲                                          │
                                                   └──────────── Needs editing ◀──────────────┘
                                                                    (routes to Edit)
@@ -17,8 +17,8 @@ The pipeline never skips a stage or back-fills properties it does not own.
 
 | Stage | Command | What it does |
 |---|---|---|
-| [[Sourcing]] | `/career-engine:source-open-roles` | Finds open roles, scores them, dedupes against Notion. Adds accepted roles as `Hold`. |
-| [[Intake]] | `/career-engine --coach-skills` | Researches `Hold` roles, runs the career coach, writes strategic properties. Advances to `Researched`. |
+| [[Sourcing]] | `/career-engine:source-open-roles` | Finds open roles, scores them, dedupes against Notion. Adds accepted roles as `Needs Research`. |
+| [[Intake]] | `/career-engine --coach-skills` | Researches `Needs Research` roles, runs the career coach, writes strategic properties. Advances to `Researched`. |
 | [[New Application|New-Application]] | `/career-engine` | Drafts and refines CV + cover letter for `Interested` roles, exports DOCX. |
 | [[Edit]] | `/career-engine --edit` | Refines existing outputs for `Needs editing` roles. |
 | [[Fast Track|Fast-Track]] | `/career-engine --now <url or JD>` | Full per-role pipeline on a single role with no Notion row. |

@@ -8,9 +8,12 @@ Refines existing CV and cover letter outputs for roles with Status `Needs editin
 
 ## Prerequisites
 
-- `Edit type` property must be set in the role's Notion row (`CV`, `Letter`, or `Both`)
-- For letter edits (`Letter` or `Both`): `Why I Want This Role` must be populated
+- `Edit type` property must be set in the role's Notion row (`CV`, `Letter`, or `Both`) — this is a hard gate; a role with this field empty or invalid is skipped entirely, never defaulted
 - The role must have been processed by the [[New Application|New-Application]] pipeline first
+
+**`Why I Want This Role` is not required for letter edits** — same Sufficiency Gate as the New Application pipeline (see [[Cover Letter Prerequisites|Cover-Letter-Prerequisites]]): the letter-writer decides whether it has enough from your notes or the Motivation Bank to revise from, and only skips the letter track if neither has usable material.
+
+For `Letter` or `Both`, the edit pipeline also runs the coach's pre-draft outline step (template selection + a bare paragraph-subject outline) before the letter-writer revises, and grades the result on the same Tier 1 / Tier 2 model as New Application — see [[New Application|New-Application]] for what that covers.
 
 ## Edit notes
 
