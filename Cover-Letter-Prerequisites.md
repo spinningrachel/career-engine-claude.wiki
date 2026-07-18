@@ -1,6 +1,8 @@
 # Cover Letter Prerequisites
 
-**`Why I Want This Role` is no longer a hard gate.** The letter-writer's primary content source is the **Motivation Bank** — a running table of your own verbatim words, built up over time from prior `Why I Want This Role` entries — not the Notion field on its own. The pipeline always attempts a letter; a **Sufficiency Gate** inside the letter-writer decides, per role, whether it has enough real material (from `Why I Want This Role` when present, or role-matched Motivation Bank entries when it isn't) to write from. Only when neither source has anything usable does it skip the letter for that role — and even then, that's the letter-writer's call, never a pre-emptive check upstream.
+**`Why I Want This Role` is never a run blocker — in any state.** A field that is empty, or that still contains the coach's unanswered `[COACH PROMPTS]` questions, is a normal input: the pipeline proceeds without ever stopping to ask you for answers. The design goal is for career-data to carry more of every letter over time, so you contribute less per role, not more.
+
+ The letter-writer's primary content source is the **Motivation Bank** — a running table of your own verbatim words, built up over time from prior `Why I Want This Role` entries — not the Notion field on its own. The pipeline always attempts a letter; a **Sufficiency Gate** inside the letter-writer decides, per role, whether it has enough real material (from `Why I Want This Role` when present, or role-matched Motivation Bank entries when it isn't) to write from. Only when neither source has anything usable does it skip the letter for that role — and even then, that's the letter-writer's call, never a pre-emptive check upstream.
 
 ## What "good" looks like
 
@@ -17,7 +19,7 @@ Good content is specific: your actual reaction when you read the JD, what you no
 
 ## What happens when `Why I Want This Role` is empty
 
-The letter-writer still runs. It writes from role-matched Motivation Bank entries if a genuine opener is possible from them; only if neither `Why I Want This Role` nor any relevant Motivation Bank entry has usable material does it skip the letter for that role (CV only delivered, skip logged with the writer's own reason).
+The letter-writer still runs. It writes from your role-matched Motivation Bank entries, your framework file, and your delivered letters — your motivation and emotion as already expressed anywhere are sanctioned sources, reused only where genuinely true for the new role. Only if none of those has usable material does it skip the letter for that role (CV only delivered, skip logged with the writer's own reason).
 
 - **New Application pipeline:** letter-writer always runs; CV-only delivery only happens on an actual Sufficiency Gate skip.
 - **Edit pipeline** with `Edit type = Letter` or `Both`: same — the letter-writer decides write-or-skip; the role is not pre-excluded for an empty field.

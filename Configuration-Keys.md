@@ -4,18 +4,23 @@ All configuration lives in `${CAREER_DATA}/references/pipeline-preferences.json`
 
 | Key | Required | Default | What it does |
 |---|---|---|---|
-| `notion_database_id` | Yes (Notion runs) | — | 32-character Notion database ID. Required for any pipeline that reads from or writes to Notion. |
+| `database_id` | Yes (database runs) | — | 32-character database ID (legacy name `notion_database_id` still read). Required for any pipeline that reads from or writes to the tracker. |
+| `database_backend` | No | `notion` | Which tracker backend the pipeline talks to. Notion is the only backend shipped today. |
 | `output_folder` | Yes | — | Absolute path to your local output folder. All DOCX files, feedback files, and run artifacts go here. |
 | `draft_dir_url_base` | No | `skip` | Base URL for your cloud file browser (Anchorpoint, Dropbox, etc.), ending just before the date-folder segment. Written to the `Draft Directory` Notion property after each role completes. Set to `skip` or leave empty to disable. |
 | `output_dir_prefix` | No | `applications` | Prefix for the run folder name. Run folders are named `<prefix>-YYYY-MM-DD`. |
 | `default_language` | No | `English` | Language used for output when the Notion row's `Languages` field is empty. |
-| `notion_needs_editing_view_url` | No | — | URL of the "Needs Editing" Notion view (including `?v=...`). Used by the edit pipeline as the fast path for querying its queue. |
-| `gap_handling` | No | `enabled` | Whether the coach identifies and documents skill gaps for each role. `"enabled"` or `"disabled"`. Suppress for a single run by adding "no gap handling" to your prompt. |
+| `database_edit_view_url` (+5 siblings) | No | — | Optional fast-path view URLs (including `?v=...`), one per status view: `database_new_view_url`, `database_hold_view_url` (Needs Research), `database_interested_view_url`, `database_researched_view_url`, `database_cv_ready_view_url`, `database_edit_view_url` (legacy name `notion_needs_editing_view_url` still read). When set, pipelines skip the large database-discovery fetch; when empty, views are found by name. Each URL must be the view for exactly its own status. |
+| `gap_handling` | No | `enabled` (absent key) | Whether the coach identifies and documents skill gaps. `"enabled"` or `"disabled"` — an **empty value counts as disabled**; only a missing key on an older config defaults to enabled. The resolved mode is passed to every pipeline agent; when disabled, no agent produces or enforces gap framing anywhere, and letters never name a gap regardless. |
+| `cv_type` | No | `Detailed` | Object with `mode` (`Detailed`, `Brief`, or `Variant` — Variant defers to the per-role `CV Type` database field) and optional `brief_has_photo` (whether your Brief template has a photo). |
+| `cv_footer.inject` | No | `true` | Whether the pipeline appends your `static-cv-footer.md` (Education/Languages) to every exported CV. Set `false` if you manage that content yourself outside the pipeline. |
+| `screening_answers` | No | `{}` | Standing answers (travel / relocation / security_clearance / compensation_floor / availability). Sourcing down-ranks and labels roles that conflict — never silently excludes. `compensation_floor` doubles as the salary floor. |
+| `title_variants` | No | derived | Per-target-title variant sets (~6-8 each) that sourcing searches; seeded on first run, editable. |
 | `location_compatibility` | No | both empty | Object with `my_location` (your city/country/region) and `notion_property` (name of the Notion property to write compatibility to). Both empty = check skipped. |
 | `favorite_brands` | No | `[]` | Array of company name strings. Roles at these companies score one tier higher than the coach would otherwise assign. |
 | `preferred_job_sites` | No | `[]` | Up to 5 job boards to search on every sourcing run, before plugin defaults. |
 | `local_job_sites` | No | `[]` | Up to 2 local or region-specific job boards to prioritize in sourcing. |
 
-**Required for any run:** `output_folder`. **Also required for any Notion run:** `notion_database_id`. A missing required key produces a hard stop with a message directing you to re-run setup Phase 5.
+**Required for any run:** `output_folder`. **Also required for any database run:** `database_id`. A missing required key produces a hard stop with a message directing you to re-run setup Phase 5.
 
 **CV, cover-letter, and Hebrew templates are not configured — they resolve by fixed filename, not a config key.** `cv_template` and `word_templates_path` are retired: templates now live at `${CAREER_DATA}/references/templates/` under fixed names — `cv.dotx`, `cover-letter-template.dotx`, `cvHe.dotm` (note the `.dotm` extension, not `.dotx`), and `he-letter.dotx`. Swap any of these files freely as long as the named Word styles inside stay intact; there's nothing to point a config key at. See [Installing career-data](https://github.com/spinningrachel/career-engine/wiki/Installing-career-data).

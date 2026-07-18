@@ -13,7 +13,7 @@ Refines existing CV and cover letter outputs for roles with Status `Needs editin
 
 **`Why I Want This Role` is not required for letter edits** — same Sufficiency Gate as the New Application pipeline (see [[Cover Letter Prerequisites|Cover-Letter-Prerequisites]]): the letter-writer decides whether it has enough from your notes or the Motivation Bank to revise from, and only skips the letter track if neither has usable material.
 
-For `Letter` or `Both`, the edit pipeline also runs the coach's pre-draft outline step (template selection + a bare paragraph-subject outline) before the letter-writer revises, and grades the result on the same Tier 1 / Tier 2 model as New Application — see [[New Application|New-Application]] for what that covers.
+For `Letter` or `Both`, the edit pipeline also runs the coach's pre-draft outline step (template selection + a bare paragraph-subject outline) before the letter-writer revises, and grades the result on the same Tier 1 / Tier 2 model as New Application — see [[New Application|New-Application]] for what that covers, including flag-and-deliver: a role that exhausts its revision caps still delivers its files and advances its Notion status, with the unresolved violations reported loudly instead of withheld output.
 
 ## Edit notes
 

@@ -12,7 +12,7 @@ The company directory name is derived from the Notion Company property: lowercas
 | File | Description |
 |---|---|
 | `cv-<last-name>-<roletitle>-<company>-<monYYYY>.docx` | Tailored CV |
-| `coverletter-<last-name>-<roletitle>-<company>-<monYYYY>.docx` | Cover letter (if Why I Want This Role was provided) |
+| `coverletter-<last-name>-<roletitle>-<company>-<monYYYY>.docx` | Cover letter (always attempted; absent only when the letter-writer's Sufficiency Gate skipped the role) |
 | `he-cv-<last-name>-<roletitle>-<company>-<monYYYY>.docx` | Hebrew CV (if Languages includes Hebrew) |
 | `he-coverletter-<last-name>-<roletitle>-<company>-<monYYYY>.docx` | Hebrew cover letter (if Languages includes Hebrew) |
 | `feedback-<roletitle>-<company>-<monYYYY>.md` | Recruiter feedback |
@@ -28,6 +28,7 @@ The company directory name is derived from the Notion Company property: lowercas
 | `linkedin-updates-<YYYY-MM-DD>.md` | LinkedIn keyword gap analysis across all roles in this run |
 | `revision-log-<YYYY-MM-DD>.md` | Run-level revision log |
 | `run-metrics-<date>.json` | Token usage and cost estimate (written by the Stop hook). See [[Token Usage Tracking|Token-Usage-Tracking]]. |
+| `halted-roles.json` | Flagged-roles ledger (legacy filename) — every role delivered with unresolved violations, with the step, the specific cap that was exhausted, and the delivered file paths. Flagged roles still deliver and still advance status; this file is where their state is recorded. |
 
 ## DOCX production
 

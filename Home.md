@@ -25,6 +25,8 @@ The core pipeline stages run in sequence, handing off via Notion status transiti
 
 The pipeline never skips a stage or back-fills properties it does not own. Status moves `Needs Research` → `Researched` (intake) → `Interested` (you decide to apply) → `CV Ready for Review` (New Application or Edit completes); `Needs editing` routes a role back through the Edit pipeline.
 
+**Flag-and-deliver:** a role that exhausts its revision caps still delivers its files AND advances its status exactly like a clean role — the unresolved violations are reported loudly (in `halted-roles.json`, the run report, and the role's feedback file), never by withholding output or status. The pipeline never halts a role without delivering.
+
 ---
 
 ## Unique advantages
