@@ -17,6 +17,7 @@
 **Application Pipeline**
 - [[Pipelines Overview|Pipelines-Overview]]
 - [[Sourcing]]
+- [[Prioritization]]
 - [[Intake]]
 - [[New Application|New-Application]]
 - [[Edit]]

@@ -18,6 +18,7 @@ The pipeline never skips a stage or back-fills properties it does not own.
 | Stage | Command | What it does |
 |---|---|---|
 | [[Sourcing]] | `/career-engine:source-open-roles` | Finds open roles, scores them, dedupes against Notion. Adds accepted roles as `Needs Research`. |
+| [[Prioritization]] | "run prioritization" | Cheap JD-only triage of `New` roles: provisional Priority, Role Summary, Location. Promotes to `Needs Research`. Optional — intake works without it. |
 | [[Intake]] | `/career-engine --coach-skills` | Researches `Needs Research` roles, runs the career coach, writes strategic properties. Advances to `Researched`. |
 | [[New Application|New-Application]] | `/career-engine` | Drafts and refines CV + cover letter for `Interested` roles, exports DOCX. |
 | [[Edit]] | `/career-engine --edit` | Refines existing outputs for `Needs editing` roles. |
