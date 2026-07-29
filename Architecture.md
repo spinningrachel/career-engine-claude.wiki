@@ -37,6 +37,6 @@ This separation means career materials can be updated without touching pipeline 
 
 ## Output protocol
 
-Per-role pipeline agents (cv-writer, letter-writer, reviewers, gatekeeper, humanizer) write their full output to a file in `<company_dir>/_pipeline/` and return only a one- or two-line status plus a file path. The orchestrator never holds full document content in context — it routes pointers. This keeps token costs manageable across a full pipeline run.
+Per-role pipeline agents (cv-writer, letter-writer, reviewers, gatekeeper) write their full output to a file in `<company_dir>/_pipeline/` and return only a one- or two-line status plus a file path. The orchestrator never holds full document content in context — it routes pointers. This keeps token costs manageable across a full pipeline run.
 
 The orchestrator itself never authors document content. It handles mechanical operations: Notion queries, state management, DOCX export coordination, and final summary delivery.

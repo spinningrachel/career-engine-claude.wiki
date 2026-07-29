@@ -16,7 +16,8 @@ All configuration lives in `${CAREER_DATA}/references/pipeline-preferences.json`
 | `cv_footer.inject` | No | `true` | Whether the pipeline appends your `static-cv-footer.md` (Education/Languages) to every exported CV. Set `false` if you manage that content yourself outside the pipeline. |
 | `screening_answers` | No | `{}` | Standing answers (travel / relocation / security_clearance / compensation_floor / availability). Sourcing down-ranks and labels roles that conflict — never silently excludes. `compensation_floor` doubles as the salary floor. |
 | `title_variants` | No | derived | Per-target-title variant sets (~6-8 each) that sourcing searches; seeded on first run, editable. |
-| `location_compatibility` | No | both empty | Object with `my_location` (your city/country/region) and `notion_property` (name of the Notion property to write compatibility to). Both empty = check skipped. |
+| `location_compatibility` | No | empty | Object with `my_location` (your city/country/region) — feeds sourcing, the coach's location research, and CV-format defaults. The compatibility-verdict property (`database_property`/legacy `notion_property`) was retired 2026-07-23; an old key is ignored. |
+| `cv_type.market_norms` | No | empty | Your own free-text CV-format rules of thumb per market (e.g. "Israeli tech: Brief unless C-suite"). When set, it is the authoritative first source for the coach's per-role CV Type recommendation. |
 | `favorite_brands` | No | `[]` | Array of company name strings. Roles at these companies score one tier higher than the coach would otherwise assign. |
 | `preferred_job_sites` | No | `[]` | Up to 5 job boards to search on every sourcing run, before plugin defaults. |
 | `local_job_sites` | No | `[]` | Up to 2 local or region-specific job boards to prioritize in sourcing. |

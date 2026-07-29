@@ -17,7 +17,7 @@ Three additional files support the pipeline:
 | File | What it contains |
 |---|---|
 | `linkedin-profile.md` | Snapshot of your current LinkedIn profile (from a LinkedIn PDF export). Used by orchestrator Step 8 (LinkedIn updates file) and all LinkedIn coach modes. Optional — outputs run in fallback mode (raw signals, no profile analysis) until provided. Replace by running `update-refs` with a fresh LinkedIn export. |
-| `references/delivered-letters/` | An archive of sent letters (cap: 6) used by the letter-writer, gatekeeper, and humanizer for voice calibration. The humanizer and gatekeeper treat these letters as the authoritative register source — they override rule-based style prescriptions when the two conflict. |
+| `references/delivered-letters/` | An archive of sent letters (cap: 6) used by the letter-writer for voice calibration and by the gatekeeper for the personal-voice exemption and quantitative voice metrics (Gate 10). The archive is the authoritative register source — it overrides rule-based style prescriptions when the two conflict. |
 | `references/pipeline-preferences.json` | Runtime configuration. Written by setup; read at run start by the orchestrator and all standalone entry skills. See [[Configuration Keys|Configuration-Keys]] for the full schema. |
 
 ## Plugin-shipped reference files

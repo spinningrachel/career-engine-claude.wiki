@@ -18,7 +18,7 @@ The company directory name is derived from the Notion Company property: lowercas
 | `feedback-<roletitle>-<company>-<monYYYY>.md` | Recruiter feedback |
 | `revision-log-<roletitle>-<company>-<monYYYY>.md` | Per-role revision log and validation results |
 | `update-prompt-<company>-<monYYYY>.md` | career-data update prompt (when Why I Want This Role qualifies). See [[Update Prompts|Update-Prompts]]. |
-| `_pipeline/` | Intermediate artifacts (reviewer output, gatekeeper violations) — not deliverables |
+| `_pipeline/` | Intermediate working files — not deliverables. Includes reviewer output, per-round gatekeeper violation files, per-round draft snapshots (`letter-draft-round-<n>.md`), `opener-derivation.txt` (which opening-bank variant the letter used, or why it deviated), `role-properties.md` (the property slice each agent reads instead of a Notion dump), and the extracted outline/template files. Kept for traceability. |
 
 ## Files per run
 

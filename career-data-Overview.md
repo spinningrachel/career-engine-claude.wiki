@@ -17,7 +17,7 @@ Your personal data — background, positioning, delivered letters, CV template �
 - Your three core reference files (`01-writing-rules.md`, `02-professional-background.md`, `03-framework.md`)
 - Your background sub-files (`references/background/` — role facts, approved bullets, the Motivation Bank, portfolio)
 - Your runtime configuration (`references/pipeline-preferences.json`)
-- Your delivered-letters archive (`references/delivered-letters/`) — read by the letter-writer and humanizer on every pipeline run
+- Your delivered-letters archive (`references/delivered-letters/`) — read by the letter-writer on every pipeline run (and measured statistically by the gatekeeper's Gate 10)
 - Your voice-calibration file (`references/voice-calibration-coverletters.md`) — a statistical analysis of your delivered letters; it supplements the archive read, never replaces it
 - Your Word templates (`references/templates/` — CV, cover letter, Hebrew variants, and your personalized cover-letter template file, whose opening variants are the letter-writer's default opener source)
 
