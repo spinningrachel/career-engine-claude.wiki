@@ -17,6 +17,8 @@ Then promotes the role from `New` to `Needs Research` — the status full intake
 ## Hard rules
 
 - **No usable JD text in hand = no score, no summary, no promotion** — regardless of the fetch-status label. The role stays `New` and resurfaces next run. `LinkedIn-blocked` is only writable after the entire fallback ladder failed on a LinkedIn URL, and behaves exactly like `Unfetchable`.
+- **Your own notes govern here too.** A note saying the role is unadvertised, referral-only, or has no job description means no fetch at all — the score and summary come from your stated facts, and no posting found later is adopted as the role's scope. A posting that contradicts your note is reported, never reconciled.
+- **A cached JD is not a live one.** The same liveness check intake runs applies: if the URL redirects to a careers index or 404s when re-resolved, the extractor served cache and the posting was pulled — that is not "usable JD text in hand", so the skip above applies.
 - **Exactly five properties.** It never writes `Priority Reason` (coach-owned) or anything else.
 - **All five values are provisional.** The career coach always overwrites `Role Summary`, `Location`, and `Priority` from scratch at full intake.
 - **Prioritization is a convenience, never a prerequisite** — intake falls back to the `New` queue directly when the `Needs Research` queue is empty.
