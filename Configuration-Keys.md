@@ -37,7 +37,7 @@ All configuration lives in `${CAREER_DATA}/references/pipeline-preferences.json`
 | `remote_preference` | string | Sourcing scoring |
 | `seniority_floor` | string | Coach fit assessment (optional context, not a hard rule) |
 | `target_function` | string | Coach fit assessment; career-shift detection |
-| `industry_fit` | array/object | Coach fit assessment |
+| `industry_fit` | object | Coach fit assessment |
 | `company_stage_fit` | object | Coach fit assessment |
 | `employment_type_preference` | object | Sourcing; coach fit assessment |
 | `exclusion_patterns` | array | Sourcing filtering; coach fit assessment. (The Priority *hard floors* — open application, crypto, structural geography — are defined in `coach-analysis.md`, not by this key.) |
@@ -63,7 +63,10 @@ All six are optional. When populated, the pipeline skips a large database-discov
 |---|---|
 | `database_new_view_url` | `New` |
 | `database_hold_view_url` | `Needs Research` |
+| `database_hold_view_url` | `Needs Research` |
 | `database_interested_view_url` | `Interested` |
 | `database_researched_view_url` | `Researched` |
+| `database_researched_view_url` | `Researched` |
 | `database_cv_ready_view_url` | `CV Ready for Review` |
+| `database_edit_view_url` | `Needs Editing` |
 | `database_edit_view_url` | `Needs Editing` |
