@@ -5,6 +5,7 @@ Not all pipelines have the same level of production hardening.
 | Pipeline / capability | Status | Notes |
 |---|---|---|
 | [[Sourcing]] | Production | Runs against live job boards; scoring and deduplication tested across many runs |
+| [[Setup]] | Production | Runs once; scaffolds `career-data`, collects config, and verifies dependencies before exit. |
 | [[Prioritization]] | Production | Cheap JD-only triage ahead of intake; pinned to a small model. Optional — intake falls back to the `New` queue without it. |
 | [[Intake]] | Production | Multi-step JD acquisition ladder; rendering-capable fallbacks; coach writeback tested |
 | [[New Application|New-Application]] | Production | Every known failure mode from live runs has an explicit guard, verified by the QA agent on every build |

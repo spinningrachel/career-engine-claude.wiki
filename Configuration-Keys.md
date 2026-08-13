@@ -32,15 +32,15 @@ All configuration lives in `${CAREER_DATA}/references/pipeline-preferences.json`
 
 | Key | Type | Used by |
 |---|---|---|
-| `target_titles` | array | Sourcing scoring, coach fit assessment, the coach's better-opening check |
-| `title_variants` | array | Sourcing query expansion |
+| `target_titles` | array | Sourcing scoring; coach fit assessment |
+| `title_variants` | object | Sourcing query expansion |
 | `remote_preference` | string | Sourcing scoring |
-| `seniority_floor` | string | Coach fit assessment and Priority scoring |
+| `seniority_floor` | string | Coach fit assessment (optional context, not a hard rule) |
 | `target_function` | string | Coach fit assessment; career-shift detection |
 | `industry_fit` | array/object | Coach fit assessment |
-| `company_stage_fit` | array | Coach fit assessment |
-| `employment_type_preference` | string | Sourcing and coach fit assessment |
-| `exclusion_patterns` | array | Sourcing filtering and Priority hard floors |
+| `company_stage_fit` | object | Coach fit assessment |
+| `employment_type_preference` | object | Sourcing; coach fit assessment |
+| `exclusion_patterns` | array | Sourcing filtering; coach fit assessment. (The Priority *hard floors* — open application, crypto, structural geography — are defined in `coach-analysis.md`, not by this key.) |
 | `default_search_time_range` | string | Sourcing query window |
 | `coaching_prioritization` | string/object | Coach fit assessment |
 
@@ -51,7 +51,7 @@ These configure the standalone capabilities rather than the application pipeline
 | Key | Type | Used by |
 |---|---|---|
 | `idea_bank` | object | Mind dump, content pipeline |
-| `linkedin_post` | object | LinkedIn post writer/reviewer |
+| `linkedin_post` | object | Content orchestrator (the post writer and reviewer do not read it directly) |
 | `content_calendar` | object | Content pipeline |
 | `freelance` | object | Freelance manager (Fiverr/Upwork) |
 

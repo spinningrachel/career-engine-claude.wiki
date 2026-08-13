@@ -21,7 +21,7 @@ This matters even if you never contribute to the repo — because agents working
 
 Four layers, in the order they fire. The first three are barriers; the fourth reports.
 
-1. **A write-time block.** A `PreToolUse` hook inspects every `Write`/`Edit` an agent attempts. If the target is inside a plugin repo and the filename or content looks personal, the write is refused outright — the agent gets the reason and the correct destination instead. This is the only layer that prevents rather than detects.
+1. **A write-time block.** A `PreToolUse` hook inspects every `Write`, `Edit`, `MultiEdit` and `NotebookEdit`, the MCP filesystem write tools, and `Bash` commands that redirect or copy into the repo. If the target is inside a plugin repo and the filename or content looks personal, the write is refused outright — the agent gets the reason and the correct destination instead. This is the only layer that prevents rather than detects.
 2. **A commit-time scan.** The pre-commit hook scans staged files and the whole working tree, and blocks the commit.
 3. **A build-time scan.** `scripts/build-plugin.sh` scans before building, then re-opens the finished `.plugin` and scans **what actually ships** — because a clean source tree can still produce a dirty artifact.
 4. **A QA scan.** The QA agent scans the whole repo on every run.
@@ -63,4 +63,12 @@ Scan any time:
 bash scripts/scan-personal-data.sh
 ```
 
-If a detector fires on something genuinely public — the plugin author's published contact address, the public Notion template link, a fictional-persona test fixture — add it to `ALLOW` in `scripts/scan-personal-data.sh` **with a comment saying why**. Never add an entry to silence a real leak, and never route around a layer-1 block by renaming the file or splitting the content across several writes.
+And after any change to the detectors, run the regression battery — 37 cases covering every evasion and every false positive found in review:
+
+```bash
+bash scripts/test-personal-data-guard.sh
+```
+
+**Two limits worth knowing.** The hook sees a command, never the contents of a file that command copies, so `cp /tmp/opaque.md <repo>/x.md` passes layer 1 and is caught at layers 2 and 3. And `git commit --no-verify` skips layer 2 entirely.
+
+If a detector fires on something genuinely public — the plugin author's published contact address, the public Notion template link, a fictional-persona test fixture — add a narrow span to `ALLOWED_SPANS` in `scripts/personal_data_detect.py` **with a comment saying why**. Never add an entry to silence a real leak, and never route around a layer-1 block by renaming the file or splitting the content across several writes.

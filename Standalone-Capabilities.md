@@ -31,7 +31,7 @@ The coach reads your profile from `${CAREER_DATA}/references/linkedin-profile.md
 Builds or refreshes your personal brand using the Why You / Why Them / Why Now framework.
 
 ```
-the trigger "build my personal brand" / "help me with my positioning" (the registry routes this through `career-coach` Option 3 — there is no `personal-brand` command)
+the triggers "build my personal brand" / "refresh my bio" / "help me with my positioning". The `personal-brand` skill exists and is invocable directly, but the registry routes these phrases through `career-coach` Option 3, which loads it
 ```
 
 | Capability | What it produces |

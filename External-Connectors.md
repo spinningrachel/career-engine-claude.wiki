@@ -19,11 +19,11 @@ The plugin expects a specific database schema. Duplicate the Notion template to 
 
 **[Duplicate the Notion template →](https://abounding-trouser-bce.notion.site/13a6d072845047c0a99cfeb6b201091b?v=843875fd750c4a9d884b298748a4d331&pvs=143)**
 
-**Or import the CSV instead.** If you would rather not duplicate a shared public page into your workspace — or you want to read the schema before committing to it — the plugin ships the same schema as a CSV at `references/job-applications-template.csv`, with six fictional example rows.
+**Or import the CSV instead.** If you would rather not duplicate a shared public page into your workspace — or you want to read the schema before committing to it — the plugin ships the same schema as a CSV at `references/job-applications-template.csv`, with ten fictional example rows.
 
 1. In Notion: **Import → CSV**, and pick the file.
 2. Set the column types a CSV cannot carry: `Status` → Status; `Priority`, `Company Stage`, `Location`, `CV Type`, `Relationship type`, `Source`, `JD Fetch Status`, `Manager role confirmed`, `Edit type`, `No incumbents in this function` → Select; `Role Type`, `Target language/s`, `Message Channel with My Connection` → Multi-select; `Job URL`, `Draft Directory` → URL; the date columns → Date.
-3. Delete the six example rows.
+3. Delete the ten example rows.
 
 Both routes end up in the same place — the pipeline reads your database's schema at the start of every run.
 
@@ -41,7 +41,7 @@ If you do not use Notion, the setup agent can configure a Google Sheets or CSV-b
 When configured, intake and the LinkedIn coach use this server for company research and hiring manager profiles. To install:
 
 ```bash
-uvx stickerdaniel/linkedin-mcp-server --login
+uvx linkedin-scraper-mcp@latest --login
 ```
 
 Configure it in Claude Code settings with server name `linkedin-mcp`.

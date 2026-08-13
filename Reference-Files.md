@@ -5,7 +5,7 @@ The three core reference files live in `career-data` and govern every output the
 | File | What it contains |
 |---|---|
 | `01-writing-rules.md` | Priority framework, attribution rules, fabrication guards, operational identity, targets, voice profile, and contact details. The fabrication rule — agents never claim a fact not traceable to this file or the role's JD — governs every agent in every pipeline. |
-| `02-professional-background.md` | Career content bank: approved CV summaries, role facts, approved CV bullets, testimonials, and portfolio work samples. Every CV claim must be grounded here. Also contains the Motivation Bank (§5), a record of durable Why I Want This Role content promoted from delivered applications. |
+| `02-professional-background.md` | Career content bank: approved CV summaries, role facts, approved CV bullets, testimonials, and portfolio work samples. Every CV claim must be grounded here. Also contains the Motivation Bank (reached via the router in `02-professional-background.md`; the table itself lives at `background/background-motivation-bank.md`), a record of durable Why I Want This Role content promoted from delivered applications. |
 | `03-framework.md` | Positioning, voice, methodology, and domain narratives. The primary source of truth about who you are and what you are positioning toward. Contains the quantitative voice fingerprint (§Voice) used for cover letter calibration and LinkedIn optimisation. |
 
 The plugin ships blank templates for each file. [[Setup]] synthesizes your materials into them. The [[Standalone Capabilities|Standalone-Capabilities]] `update-refs` capability maintains them over time.
@@ -22,7 +22,7 @@ Three additional files support the pipeline:
 
 ## Plugin-shipped reference files
 
-Two additional reference files ship inside the plugin (not in career-data):
+The plugin also ships its own `references/` directory — around twenty files: blank `{{...}}` templates copied into your `career-data` at setup, the default `.dotx` templates, the CSV tracker template, and doctrine reference docs the agents read directly. `references/REFERENCES.md` in the repo is the authoritative index. Two worth knowing about here:
 
 | File | What it contains |
 |---|---|
