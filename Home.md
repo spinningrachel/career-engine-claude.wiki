@@ -19,9 +19,10 @@ The plugin operates through slash commands after a one-time setup. Each pipeline
 The core pipeline stages run in sequence, handing off via Notion status transitions:
 
 1. **Sourcing** — finds open roles across job boards and LinkedIn, scored against your preferences, deduplicated against your Notion database.
-2. **Intake** — researches a role, runs the career coach, and writes strategic properties (priority, emphasis, keywords, strategy) to Notion. No CVs yet.
-3. **New Application** — drafts and refines a CV and cover letter through recruiter review and gatekeeper checks, then exports DOCX files to your output folder.
-4. **Edit** — refines existing CV and cover letter outputs for roles already processed.
+2. **Prioritization** *(optional)* — cheap JD-only triage of newly-added roles: provisional priority, role summary and location, then promotion to `Needs Research` so intake's selection has real signal. Intake works without it.
+4. **Intake** — researches a role, runs the career coach, and writes strategic properties (priority, emphasis, keywords, strategy) to Notion. No CVs yet.
+5. **New Application** — drafts and refines a CV and cover letter through recruiter review and gatekeeper checks, then exports DOCX files to your output folder.
+6. **Edit** — refines existing CV and cover letter outputs for roles already processed.
 
 The pipeline never skips a stage or back-fills properties it does not own. Status moves `Needs Research` → `Researched` (intake) → `Interested` (you decide to apply) → `CV Ready for Review` (New Application or Edit completes); `Needs editing` routes a role back through the Edit pipeline.
 
@@ -54,12 +55,13 @@ The pipeline never skips a stage or back-fills properties it does not own. Statu
 **Your Data**
 - [[career-data Overview|career-data-Overview]]
 - [[Updating career-data|Updating-career-data]]
+- [[Personal Data Boundary|Personal-Data-Boundary]]
 - [[Reference Files|Reference-Files]]
 - [[Configuration Keys|Configuration-Keys]]
 
 **Application Pipeline**
 - [[Pipelines Overview|Pipelines-Overview]]
-- [[Sourcing]] · [[Intake]] · [[New Application|New-Application]] · [[Edit]] · [[Fast Track|Fast-Track]] · [[Localization]]
+- [[Sourcing]] · [[Prioritization]] · [[Intake]] · [[New Application|New-Application]] · [[Edit]] · [[Fast Track|Fast-Track]] · [[Localization]]
 - [[Cover Letter Prerequisites|Cover-Letter-Prerequisites]] · [[Utility Modes|Utility-Modes]]
 
 **Standalone Capabilities**

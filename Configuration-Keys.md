@@ -25,3 +25,45 @@ All configuration lives in `${CAREER_DATA}/references/pipeline-preferences.json`
 **Required for any run:** `output_folder`. **Also required for any database run:** `database_id`. A missing required key produces a hard stop with a message directing you to re-run setup Phase 5.
 
 **CV, cover-letter, and Hebrew templates are not configured — they resolve by fixed filename, not a config key.** `cv_template` and `word_templates_path` are retired: templates now live at `${CAREER_DATA}/references/templates/` under fixed names — `cv.dotx`, `cover-letter-template.dotx`, `cvHe.dotm` (note the `.dotm` extension, not `.dotx`), and `he-letter.dotx`. Swap any of these files freely as long as the named Word styles inside stay intact; there's nothing to point a config key at. See [Installing career-data](https://github.com/spinningrachel/career-engine/wiki/Installing-career-data).
+
+## Job-search preferences
+
+`pipeline-preferences.json` is the **single source of truth for job-search preferences** — the retired `job-preferences.md` was folded into it. All of these are optional; a run completes without any of them and reports what is empty.
+
+| Key | Type | Used by |
+|---|---|---|
+| `target_titles` | array | Sourcing scoring, coach fit assessment, the coach's better-opening check |
+| `title_variants` | array | Sourcing query expansion |
+| `remote_preference` | string | Sourcing scoring |
+| `seniority_floor` | string | Coach fit assessment and Priority scoring |
+| `target_function` | string | Coach fit assessment; career-shift detection |
+| `industry_fit` | array/object | Coach fit assessment |
+| `company_stage_fit` | array | Coach fit assessment |
+| `employment_type_preference` | string | Sourcing and coach fit assessment |
+| `exclusion_patterns` | array | Sourcing filtering and Priority hard floors |
+| `default_search_time_range` | string | Sourcing query window |
+| `coaching_prioritization` | string/object | Coach fit assessment |
+
+## Non-pipeline surfaces
+
+These configure the standalone capabilities rather than the application pipelines.
+
+| Key | Type | Used by |
+|---|---|---|
+| `idea_bank` | object | Mind dump, content pipeline |
+| `linkedin_post` | object | LinkedIn post writer/reviewer |
+| `content_calendar` | object | Content pipeline |
+| `freelance` | object | Freelance manager (Fiverr/Upwork) |
+
+## View-URL fast paths
+
+All six are optional. When populated, the pipeline skips a large database-discovery fetch; when empty or stale, it finds the view by name instead. **Each key names the view for exactly one status — never point one at a sibling status's view.**
+
+| Key | Status its view must filter to |
+|---|---|
+| `database_new_view_url` | `New` |
+| `database_hold_view_url` | `Needs Research` |
+| `database_interested_view_url` | `Interested` |
+| `database_researched_view_url` | `Researched` |
+| `database_cv_ready_view_url` | `CV Ready for Review` |
+| `database_edit_view_url` | `Needs Editing` |

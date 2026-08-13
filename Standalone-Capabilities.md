@@ -31,7 +31,7 @@ The coach reads your profile from `${CAREER_DATA}/references/linkedin-profile.md
 Builds or refreshes your personal brand using the Why You / Why Them / Why Now framework.
 
 ```
-/career-engine:personal-brand
+the trigger "build my personal brand" / "help me with my positioning" (the registry routes this through `career-coach` Option 3 — there is no `personal-brand` command)
 ```
 
 | Capability | What it produces |
@@ -93,3 +93,17 @@ Principal systems architect for technical documentation. Covers API docs, PRDs, 
 ```
 
 Three modes: Write (create from scratch), Edit (improve existing documentation), Review (evaluate against quality standards with verbatim findings).
+
+## Also standalone
+
+These are registered pipelines in their own right, triggered by phrase rather than flag. They do not touch the CV/cover-letter pipelines.
+
+| Capability | Trigger | What it does |
+|---|---|---|
+| **Mind dump** | "mind dump" · "capture an idea" · "I have an idea to save" | Interviews you to surface and structure raw ideas, dedupes against the existing bank, and creates structured pages in the Notion idea bank. |
+| **Content pipeline** | "draft my posts" · "run the content pipeline" · "batch my LinkedIn posts" | Selects a batch from the idea bank, runs the post writer and reviewer for each, and returns a review queue. Does not schedule or publish. |
+| **LinkedIn post** | "write a LinkedIn post" · "draft a post" · "review this post" | Drafts a single post from one idea (format A/B/C) or reviews a draft you supply, graded against the post checklist. |
+| **Freelance manager** | "create/update a Fiverr gig" · "write an Upwork proposal" · "respond to a freelance inquiry" | Drafts and revises Fiverr/Upwork listings and proposals. Browser automation — there is no native MCP for account management on either platform. |
+| **Technical writer** | "write documentation" · "draft a README" · "create a PRD" · "write a runbook" | Documentation writing, editing, and review against the technical-writing doctrine. |
+| **Update references** | "update my references" · "update refs" · "here's my updated CV" | Approval-gated updates to your `career-data` reference files. |
+| **Plugin builder** | "help me work on the career-engine" · any request to modify the plugin | Plugin development assistant. Internal tooling. |

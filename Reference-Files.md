@@ -27,4 +27,4 @@ Two additional reference files ship inside the plugin (not in career-data):
 | File | What it contains |
 |---|---|
 | `cv-self-check.md` | Mandatory pre-submission self-check for CV output. Covers ATS, summary, key achievements, experience section, header, and word count. |
-| `job-preferences.md` | Full job search preferences — remote compatibility rules, target roles, seniority floor, industry fit, company stage, exclusion patterns, and coaching prioritization guidance. Loaded before any sourcing, scoring, or coaching step. |
+| ~~`job-preferences.md`~~ | **Retired.** Its contents — remote compatibility rules, target roles, seniority floor, industry fit, company stage, exclusion patterns, coaching prioritization — were folded into `pipeline-preferences.json`, which is now the single source of truth for job-search preferences. There is no such file to create or edit; see [[Configuration Keys|Configuration-Keys]]. |

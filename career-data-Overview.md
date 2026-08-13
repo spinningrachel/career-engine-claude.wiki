@@ -34,3 +34,5 @@ The Desktop app install is canonical — it serves Chat and Cowork, and writes a
 **Writing directly to `~/.claude/skills/` from the CLI creates a copy that diverges from the Desktop app version and does not propagate to other Claude surfaces (including Cowork).** Never edit `~/.claude/skills/career-data/` by hand. To make changes, use the update-prompt path described in [[Updating career-data|Updating-career-data]].
 
 Users who run **only** Claude Code (no Desktop app) are unaffected by this constraint.
+
+Your personal data never belongs in the plugin repo, and four automated layers now enforce that — see [[Personal Data Boundary|Personal-Data-Boundary]].

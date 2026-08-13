@@ -13,8 +13,8 @@ The full per-role pipeline. Runs against all roles with Status `Interested`. For
 9. Verifies letter-plan conformance via the gatekeeper's own gates (the per-role coach review was removed 2026-07-22; the humanizer was retired 2026-07-26 — the letter that passes its final gatekeeper round IS the shipped text)
 10. Runs a guaranteed mechanical pre-export checklist directly in the orchestrator (word count, banned-vocabulary greps, the Opener verbatim diff against your reviewed Opener line)
 11. Exports CV and cover letter to DOCX using pandoc and your templates
-13. Runs the Hebrew localization step if `Languages` includes Hebrew
-14. Writes file paths and results back to Notion; writes a LinkedIn updates file to the output folder
+12. Runs the Hebrew localization step if `Languages` includes Hebrew
+13. Writes file paths and results back to Notion; writes a LinkedIn updates file to the output folder
 
 ```
 /career-engine
