@@ -12,6 +12,8 @@ Roles you accept are added to Notion with Status `Needs Research`. No CV or lett
 
 The agent checks your `preferred_job_sites` and `local_job_sites` (configured in setup Phase 5) first, then searches across the configured tiers. Results are scored against your saved preferences and filtered against roles already in your Notion database before being returned.
 
+For sites with a known MCP server, the agent prefers structured results over scraping when the server is connected — currently just `startup.jobs`. See [[External Connectors|External-Connectors]] to install it. If it's relevant to a run but not connected, the run header adds one line suggesting it; the run never blocks on this.
+
 ## Search options
 
 | Option | Sources searched |

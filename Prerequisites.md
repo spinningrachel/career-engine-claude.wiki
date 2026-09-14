@@ -13,6 +13,7 @@ The following prerequisites are required for specific features only:
 
 - **Notion** — a Notion workspace with the plugin database schema is required for any pipeline run that reads from or writes to Notion. Not required for standalone capabilities. See [[External Connectors|External-Connectors]].
 - **LinkedIn MCP** — improves research quality during intake and the LinkedIn coach. Falls back to WebSearch when not available. See [[External Connectors|External-Connectors]] for install instructions.
+- **startup.jobs MCP** — gives the [[Sourcing]] pipeline structured results from `startup.jobs` instead of scraping. Falls back to `WebFetch` when not available. See [[External Connectors|External-Connectors]] for install instructions.
 
 ## Where do I run each command?
 
