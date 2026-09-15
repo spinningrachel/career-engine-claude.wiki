@@ -24,7 +24,7 @@ The core pipeline stages run in sequence, handing off via Notion status transiti
 4. **New Application** — drafts and refines a CV and cover letter through recruiter review and gatekeeper checks, then exports DOCX files to your output folder.
 5. **Edit** — refines existing CV and cover letter outputs for roles already processed.
 
-The pipeline never skips a stage or back-fills properties it does not own. Status moves `Needs Research` → `Researched` (intake) → `Interested` (you decide to apply) → `CV Ready for Review` (New Application or Edit completes); `Needs editing` routes a role back through the Edit pipeline.
+The pipeline never skips a stage or back-fills properties it does not own. Status moves `Needs Research` → `Researched` (intake) → `Interested` (you decide to apply) → `CV Ready for Review` (New Application or Edit completes); `Needs Editing` routes a role back through the Edit pipeline.
 
 **Flag-and-deliver:** a role that exhausts its revision caps still delivers its files AND advances its status exactly like a clean role — the unresolved violations are reported loudly (in `halted-roles.json`, the run report, and the role's feedback file), never by withholding output or status. The pipeline never halts a role without delivering.
 

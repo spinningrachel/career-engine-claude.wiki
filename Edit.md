@@ -1,6 +1,6 @@
 # Edit
 
-Refines existing CV and cover letter outputs for roles with Status `Needs editing`. Reads the existing DOCX files, runs the relevant pipeline stages again based on the `Edit type` property (`CV`, `Letter`, or `Both`), and saves revised files to a new dated folder.
+Refines existing CV and cover letter outputs for roles with Status `Needs Editing`. Reads the existing DOCX files, runs the relevant pipeline stages again based on the `Edit type` property (`CV`, `Letter`, or `Both`), and saves revised files to a new dated folder.
 
 ```
 /career-engine --edit
