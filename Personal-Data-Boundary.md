@@ -63,7 +63,7 @@ Scan any time:
 bash scripts/scan-personal-data.sh
 ```
 
-And after any change to the detectors, run the regression battery — 37 cases covering every evasion and every false positive found in review:
+And after any change to the detectors, run the regression battery — 45 cases (30 must-block, 15 must-allow) covering every evasion and every false positive found in review:
 
 ```bash
 bash scripts/test-personal-data-guard.sh
