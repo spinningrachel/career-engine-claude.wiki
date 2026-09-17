@@ -22,6 +22,8 @@ All configuration lives in `${CAREER_DATA}/references/pipeline-preferences.json`
 | `preferred_job_sites` | No | `[]` | Up to 5 job boards to search on every sourcing run, before plugin defaults. |
 | `local_job_sites` | No | `[]` | Up to 2 local or region-specific job boards to prioritize in sourcing. |
 
+**Role tailoring has no config key.** The per-role plan lives in the tracker's `CV Titles` property, and your own wishes in `CV Title Preferences` — see [[New Application|New-Application#role-tailored-cvs]].
+
 **Required for any run:** `output_folder`. **Also required for any database run:** `database_id`. A missing required key produces a hard stop with a message directing you to re-run setup Phase 5.
 
 **CV, cover-letter, and Hebrew templates are not configured — they resolve by fixed filename, not a config key.** `cv_template` and `word_templates_path` are retired: templates now live at `${CAREER_DATA}/references/templates/` under fixed names — `cv.dotx`, `cover-letter-template.dotx`, `cvHe.dotm` (note the `.dotm` extension, not `.dotx`), and `he-letter.dotx`. Swap any of these files freely as long as the named Word styles inside stay intact; there's nothing to point a config key at. See [Installing career-data](https://github.com/spinningrachel/career-engine/wiki/Installing-career-data).

@@ -29,6 +29,10 @@ A gate runs before any fetch:
 - **Any other first-hand note** — "they're replacing X", "open to negotiations depending on seniority" — is carried into the run as authoritative, above the JD.
 - **A found posting that contradicts your note is never reconciled by an agent.** It is labelled unconfirmed, barred from deriving role emphasis, keywords, JD proof, role summary, strategy, or the letter outline, and comes back to you as a plain question in the run briefing: *is this the same role you were referred to?*
 
+## The CV titles plan
+
+For every fully researched role the coach writes a `CV Titles` plan: the level the role reads at, then one line per past employer — retitle, descriptor, keep, or fold — each with its factual basis from your record. Review and edit it in your tracker before any CV is written. Put your own wishes for a role in `CV Title Preferences`; the coach applies them as written, and nothing ever writes to that field. See [[New Application|New-Application#role-tailored-cvs]] for what each treatment means and the limits that keep tailoring from becoming lying or hiding.
+
 ## JD acquisition
 
 Intake fetches the JD from the role's URL using a multi-step ladder. It tries rendering-capable extraction tools first (Tavily, Exa), falls back to web search for mirrored postings (company careers page, ATS boards, LinkedIn, BuiltIn), and marks a role `needs-manual` only after exhausting all fetch paths. Indeed URLs route through the Indeed job search connector rather than plain web fetch. A row with no Job URL at all still gets the search rungs — its company and title are all those need.

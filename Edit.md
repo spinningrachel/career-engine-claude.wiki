@@ -1,6 +1,6 @@
 # Edit
 
-Refines existing CV and cover letter outputs for roles with Status `Needs Editing`. Reads the existing DOCX files, runs the relevant pipeline stages again based on the `Edit type` property (`CV`, `Letter`, or `Both`), and saves revised files to a new dated folder.
+Refines existing CV and cover letter outputs for roles with Status `Needs Editing`. Reads the existing DOCX files, runs the relevant pipeline stages again based on the `Edit type` property (`CV`, `Letter`, or `Both`), and saves revised files to a new dated folder. CV edits follow the role's role-tailoring plan (`CV Titles`, plus your own `CV Title Preferences`) exactly as [[New Application|New-Application#role-tailored-cvs]] does — a title wish written in `Edit notes` counts as a preference. A CV written before the plan existed is revised to match it.
 
 ```
 /career-engine --edit

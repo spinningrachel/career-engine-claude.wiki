@@ -3,7 +3,7 @@
 The full per-role pipeline. Runs against all roles with Status `Interested`. For each role:
 
 1. Checks that required strategic properties (Role emphasis, Keywords, Strategy) are populated — roles missing any of these are excluded with a log message directing you to run intake first
-2. Drafts a tailored CV against the role's strategic properties
+2. Drafts a tailored CV against the role's strategic properties, following the role-tailoring plan in `CV Titles` (see below)
 3. Gates the CV through the gatekeeper (ATS checks, fabrication checks, formatting rules)
 4. Runs a recruiter review
 5. Revises the CV until it passes (cap: 3 revision passes)
@@ -27,3 +27,20 @@ The full per-role pipeline. Runs against all roles with Status `Interested`. For
 **Gatekeeper rules:** cover letters are graded on a **Tier 1 / Tier 2** model, not a simple pass/fail checklist. **Tier 1** (100% required, no exceptions) covers structural correctness — greeting/sign-off format, the opening paragraph's context check (role + company named within two sentences), CV-repetition, fabrication, and **Gate 9 — Structural Completeness** (all five letter blocks present and functioning: Opening, Philosophy, Proof, Objection-Preemption, Close, plus an identity-idiom check) — plus the curated banned-vocabulary and fit-declaration lists. **Tier 2** (aggregate ≥70% required) covers calibration and polish — word count (maximum 320 words; no minimum), sentence rhythm, quantitative voice metrics measured against your delivered-letter statistics (Gate 10), and dozens of named style checks. The gatekeeper never rewrites; it returns PASS or FAIL with specific violations, and the pipeline retries up to 3 passes before flagging and continuing. A `Strategic`-type letter has a tighter 250-word ceiling (320 otherwise). **A flagged role still delivers its files and advances its Notion status exactly like a clean role** — the flag is reported in `halted-roles.json`, the run report, and the role's feedback file, and every cited violation is verified against the delivered text.
 
 **LinkedIn updates file:** after all roles complete, the pipeline writes `linkedin-updates-<YYYY-MM-DD>.md` to your output folder. It aggregates keywords across all roles processed in the run, compares them against your saved LinkedIn profile (if available), and surfaces which terms are genuinely missing, already covered, or present but buried. One file is produced per run, not per role. See [[Output Files|Output-Files]].
+
+## Role-tailored CVs
+
+Every CV is built for one role, including its job titles. For each past employer the plan in the role's `CV Titles` property gives one of four treatments:
+
+| Treatment | When | What appears |
+|---|---|---|
+| **Retitle** (the default) | Your record shows the target function was real, standing work in that role | The target role's title, or its nearest truthful variant |
+| **Descriptor** | Some documented work in the target function, but not the substance of the role — the usual career-shift case | Your recorded title with the target function in parentheses |
+| **Keep** | The recorded title already fits, or you asked for it | The recorded title, with a stated reason |
+| **Fold** | Nothing in that role answers this one | No entry — the employer is named in one line that points to your full history |
+
+Four limits never bend: a title never rises above your recorded seniority; employer names and dates never change; a title must describe work your record documents; and every employer appears, as an entry or by name in the folded line. That line is the usual `Earlier:` line — or `Additional experience:` when a folded role is more recent than the oldest full entry.
+
+When the role is junior to your record, the whole CV is written down to its level: lowered titles, execution bullets first, leadership scope out of the summary.
+
+The career coach writes the plan during [[Intake]]. You can edit `CV Titles` in your tracker before running this pipeline — the CV writer executes whatever the field holds, and the gatekeeper never second-guesses a planned title. `CV Title Preferences` is yours alone: no agent writes it, and it outranks the coach's line for the same employer. A tracker without either property still runs; the CV writer then makes the title calls itself, inside the same four limits.
