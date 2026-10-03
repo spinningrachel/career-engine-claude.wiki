@@ -18,7 +18,7 @@ For sites with a known MCP server, the agent prefers structured results over scr
 
 | Option | Sources searched |
 |---|---|
-| **Tier 1** (always) | LinkedIn Jobs, Indeed, Glassdoor, BuiltIn, Crunchbase, PitchBook, Tracxn |
+| **Tier 1** (always) | LinkedIn Jobs, Indeed, Glassdoor, BuiltIn, ChoppingBlock (AI-company jobs), Crunchbase, PitchBook, Tracxn |
 | **Tier 2** (when remote preference is set) | Remote.co, We Work Remotely, Remote OK |
 | **Tier 3** (always — 2–3 accelerator boards chosen by fit) | a16z, First Round, Sequoia, Bessemer, NFX, Accel, Lightspeed, Index Ventures, General Catalyst |
 | **Tier 4** (by function) | Product Marketing Alliance, Sharebird, Exit Five, Wellfound, Welcome to the Jungle, Y Combinator Jobs, Techstars Jobs |
