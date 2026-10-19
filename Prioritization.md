@@ -8,7 +8,7 @@ Not a strategist persona — a thin, fast writeback agent (`role-prioritizer`, p
 
 1. **Fetches the JD** — reusing intake's full fetch ladder (rendering extraction, LinkedIn MCP, careers page, ATS/board mirrors, exact-title search).
 2. **Reads `Location`** — a plain read of the JD's stated location. No deep multi-source scan.
-3. **Scores `Priority`** — the same Priority Framework the career coach uses, applied JD-only (no company/culture/landscape research). It applies the base framework criteria only — the requirements-coverage methodology (career-shift scoring) is intake-only, since it needs the full background read this pipeline deliberately skips.
+3. **Scores `Priority`** — the same Priority Framework the career coach uses, applied JD-only (no company/culture/landscape research). Function fit is scored as how much of the JD's responsibilities your capability profile covers (titles are only a nudge); set `role_matching: titles` in your config to use the title-based read instead, and `scope_preferences` `want`/`avoid` move the score one tier. It applies the base framework criteria only — the requirements-coverage methodology (career-shift scoring) is intake-only, since it needs the full background read this pipeline deliberately skips.
 4. **Writes `Role Summary`** — same content rule as the coach's: ≤400 chars, JD vocabulary only, no candidate references, no location/contact info.
 5. **Updates `JD Fetch Status`** and caches `JD Body` (write-only-to-empty).
 

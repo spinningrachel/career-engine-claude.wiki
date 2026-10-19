@@ -14,6 +14,10 @@ The agent checks your `preferred_job_sites` and `local_job_sites` (configured in
 
 For sites with a known MCP server, the agent prefers structured results over scraping when the server is connected — currently just `startup.jobs`. See [[External Connectors|External-Connectors]] to install it. If it's relevant to a run but not connected, the run header adds one line suggesting it; the run never blocks on this.
 
+## Matching mode
+
+By default (`role_matching: capabilities`) sourcing matches on what a role asks you to do, not just its title. Search terms widen from your capability profile and `scope_preferences.want`; every result gets the normal metadata score, then the top ~30 are opened and scored for responsibility coverage (the same number of detail lookups as before). A role with no title match is no longer hidden. `scope_preferences.avoid` hits are down-ranked with a visible label, never excluded. Set `role_matching: titles` for the old title-only behaviour. `exclusion_patterns` still excludes by title substring in both modes. See [[Configuration Keys|Configuration-Keys]].
+
 ## Search options
 
 | Option | Sources searched |
