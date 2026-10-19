@@ -15,6 +15,9 @@ All configuration lives in `${CAREER_DATA}/references/pipeline-preferences.json`
 | `cv_type` | No | `Detailed` | Object with `mode` (`Detailed`, `Brief`, or `Variant` — Variant defers to the per-role `CV Type` database field) and optional `brief_has_photo` (whether your Brief template has a photo). |
 | `cv_footer.inject` | No | `true` | Whether the pipeline appends your `static-cv-footer.md` (Education/Languages) to every exported CV. Set `false` if you manage that content yourself outside the pipeline. |
 | `screening_answers` | No | `{}` | Standing answers (travel / relocation / security_clearance / compensation_floor / availability). Sourcing down-ranks and labels roles that conflict — never silently excludes. `compensation_floor` doubles as the salary floor. |
+| `role_matching` | No | `capabilities` | How roles are matched. `capabilities` (default) scores fit as responsibility coverage against your capability profile, with titles only a nudge — in sourcing, Prioritization and the coach. `titles` is the rigid, official-titles-only choice: title-based read, and the CV plan defaults to Keep. |
+| `scope_preferences` | No | `{}` | Object with `want` and `avoid` arrays — responsibilities you want more of or refuse to do, in generic discipline vocabulary. Adjusts a score by one tier; never excludes a role. |
+| `cv_title_rules` | No | `[]` | Standing per-employer CV title rules: `{employer, disposition: keep \| retitle-as, title, note}`. Replaces the per-role `CV Title Preferences` tracker field (still read if present). |
 | `title_variants` | No | derived | Per-target-title variant sets (~6-8 each) that sourcing searches; seeded on first run, editable. |
 | `location_compatibility` | No | empty | Object with `my_location` (your city/country/region) — feeds sourcing, the coach's location research, and CV-format defaults. The compatibility-verdict property (`database_property`/legacy `notion_property`) was retired 2026-07-23; an old key is ignored. |
 | `cv_type.market_norms` | No | empty | Your own free-text CV-format rules of thumb per market (e.g. "Israeli tech: Brief unless C-suite"). When set, it is the authoritative first source for the coach's per-role CV Type recommendation. |
@@ -22,7 +25,7 @@ All configuration lives in `${CAREER_DATA}/references/pipeline-preferences.json`
 | `preferred_job_sites` | No | `[]` | Up to 5 job boards to search on every sourcing run, before plugin defaults. |
 | `local_job_sites` | No | `[]` | Up to 2 local or region-specific job boards to prioritize in sourcing. |
 
-**Role tailoring has no config key.** The per-role plan lives in the tracker's `CV Titles` property, and your own wishes in `CV Title Preferences` — see [[New Application|New-Application#role-tailored-cvs]].
+**Role tailoring:** the per-role plan lives in the tracker's `CV Titles` property; your standing wishes live in `cv_title_rules` (above). A legacy per-role `CV Title Preferences` column is still read if your tracker has one, but setup no longer creates it — see [[New Application|New-Application#role-tailored-cvs]].
 
 **Required for any run:** `output_folder`. **Also required for any database run:** `database_id`. A missing required key produces a hard stop with a message directing you to re-run setup Phase 5.
 
