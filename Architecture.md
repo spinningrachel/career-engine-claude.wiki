@@ -29,7 +29,7 @@ The plugin separates orchestration from doctrine.
 
 **Skills** (`skills/`) contain doctrine: writing rules, positioning philosophy, use-case patterns, checklists, and strategic frameworks. Skills are loaded explicitly by agents via `Read` — they are not activated by the platform based on context.
 
-**The letter-writer reads a compact core, not the full catalog.** Since the 2026-07-18 rulebook reduction, the letter-writer loads only `skills/letter-core/SKILL.md` (~2,300 words: assembly method, inputs, opener rules, the ten absolutes, a short self-check). The full rule catalog in `skills/writer-craft` remains the gatekeeper's enforcement reference — violations come back with the rule quoted and a fix direction, so the writer never needs the catalog while writing. No rule was removed in the reduction; every rule's destination is documented in the repo's `docs/rule-map-letter-core.md`.
+**The letter-writer reads a compact core, not the full catalog.** Since the 2026-07-18 rulebook reduction, the letter-writer loads only `skills/letter-core/SKILL.md` (~2,700 words: assembly method, inputs, opener rules, the ten absolutes, a short self-check). The full rule catalog in `skills/writer-craft` remains the gatekeeper's enforcement reference — violations come back with the rule quoted and a fix direction, so the writer never needs the catalog while writing. No rule was removed in the reduction; every rule's destination is documented in the repo's `docs/rule-map-letter-core.md`.
 
 **References** (`references/`) contain source material: blank templates for background facts, voice profile, approved CV bullets, and delivered letters. Agents read references. They write to references only via explicit pipeline steps with approval gates.
 
