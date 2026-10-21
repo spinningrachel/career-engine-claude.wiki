@@ -25,4 +25,4 @@ The pipeline never skips a stage or back-fills properties it does not own.
 | [[Fast Track|Fast-Track]] | `/career-engine --now <url or JD>` | Full per-role pipeline on a single role with no Notion row. |
 | [[Localization]] | (automatic) | Translates approved CV + letter into your second language when the role's `Languages` includes it. |
 
-See also [[Utility Modes|Utility-Modes]] for single-pass tools (`--check`, `--review`, `--write-letter`, `--coach`, `--status`) and [[Cover Letter Prerequisites|Cover-Letter-Prerequisites]] for what the letter pipeline requires.
+To run two sessions of the same pipeline at once, see [[Running Sessions in Parallel|Running-Sessions-in-Parallel]]. See also [[Utility Modes|Utility-Modes]] for single-pass tools (`--check`, `--review`, `--write-letter`, `--coach`, `--status`) and [[Cover Letter Prerequisites|Cover-Letter-Prerequisites]] for what the letter pipeline requires.

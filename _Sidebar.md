@@ -26,6 +26,7 @@
 - [[Localization]]
 - [[Cover Letter Prerequisites|Cover-Letter-Prerequisites]]
 - [[Utility Modes|Utility-Modes]]
+- [[Running Sessions in Parallel|Running-Sessions-in-Parallel]]
 
 **Standalone Capabilities**
 - [[Standalone Capabilities|Standalone-Capabilities]]
