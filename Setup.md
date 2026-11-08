@@ -28,7 +28,7 @@ Setup runs an environment check (Phase 0) followed by seven phases (1–7), then
 
 > The closing **Build & install career-data** step is the one people get stuck on. Read [[Installing career-data|Installing-career-data]] before you reach it.
 
-**Tracker properties for role-tailored CVs.** Phase 5 asks you to add one text property to your job tracker, named exactly `CV Titles`; the career coach writes its per-role title plan there. Your standing title wishes, role-matching mode and scope preferences are set in Phase 4–5 and live in `pipeline-preferences.json`, not in the tracker. A tracker without `CV Titles` still runs — see [[New Application|New-Application#role-tailored-cvs]].
+**Tracker properties for role-tailored CVs.** Phase 5 asks you to add one text property to your job tracker, named exactly `CV Titles`; the career coach writes its per-role title plan there. Your standing title wishes, role-matching mode and scope preferences are set in Phase 4–5 and live in `pipeline-preferences.json`, not in the tracker. Also add a text property named exactly `Core Company Facts` (the coach's seven-line company brief; skipped if absent). Title rules take `keep`, `retitle-as` or `coach-led` (the coach decides). A tracker without `CV Titles` still runs — see [[New Application|New-Application#role-tailored-cvs]].
 
 ## Resuming setup
 

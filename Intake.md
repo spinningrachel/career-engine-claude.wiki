@@ -31,7 +31,13 @@ A gate runs before any fetch:
 
 ## The CV titles plan
 
-For every fully researched role the coach writes a `CV Titles` plan: the level the role reads at, then one line per past employer — retitle, descriptor, keep, or fold — each with its factual basis from your record. Review and edit it in your tracker before any CV is written. Put your own wishes for a role in `CV Title Preferences`; the coach applies them as written, and nothing ever writes to that field. See [[New Application|New-Application#role-tailored-cvs]] for what each treatment means and the limits that keep tailoring from becoming lying or hiding.
+For every fully researched role the coach writes a `CV Titles` plan: the level the role reads at, then one line per past employer — retitle, descriptor, keep, or fold — each with its factual basis from your record. Review and edit it in your tracker before any CV is written. Lines that come from your saved rules read "set in your preferences file (pipeline-preferences.json)"; the gatekeeper checks that such a rule really exists. Put your own wishes for a role in `CV Title Preferences`; the coach applies them as written, and nothing ever writes to that field. See [[New Application|New-Application#role-tailored-cvs]] for what each treatment means and the limits that keep tailoring from becoming lying or hiding.
+
+## Core Company Facts
+
+For every fully researched role the coach also fills a `Core Company Facts` property: exactly seven lines — Founded, Headquarters, Leadership (founders only), USP (1–2 sentences, only for the product the role is hired for), Key Scale & Adoption, Funding, Valuation. Values only: no sources, no commentary. Add a text property named `Core Company Facts` to your tracker; without it the facts are skipped. The Landscape property no longer carries a Company & Org section.
+
+The coach gathers these facts, and the competitors in Landscape, from Crunchbase, PitchBook, Growjo, RocketReach, the company's own pages and a plain Google/Gemini query — no connectors needed. Competitors are chosen by product category and buyer, not by country or company size.
 
 ## JD acquisition
 
