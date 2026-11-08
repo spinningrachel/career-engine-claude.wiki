@@ -38,7 +38,7 @@ The pipeline never skips a stage or back-fills properties it does not own. Statu
 | **Fabrication-proof by architecture** | The fabrication rule is enforced structurally, not by prompt instruction. The gatekeeper checks every CV claim against your career content bank (`02-professional-background.md`) and refuses to pass a document that asserts something not traceable to an approved source. Every claim is verifiable, so your materials can be bold and specific rather than hedged. |
 | **Specialized agents for every stage** | A distinct agent handles each role: career coach, CV writer, letter writer, recruiter reviewer, gatekeeper, localization agent. Each loads only the doctrine it needs. The orchestrator handles routing and never authors content. |
 | **Framework primacy** | Your positioning framework (`03-framework.md`) governs every output. The LinkedIn coach, the career coach, and the personal brand skill all treat it as the source of truth about who you are and where you are heading. A single application or run's signals do not pull your positioning off course. |
-| **State-backed crash recovery** | The orchestrator writes `state.json` per run. If a session ends mid-pipeline, `--status` reports exactly which roles completed, which files exist on disk, and what is missing. |
+| **State-backed crash recovery** | The orchestrator writes `state.json` per run and deletes it when the run completes. If a session ends mid-pipeline, `--status` reports exactly which roles completed, which files exist on disk, and what is missing. |
 | **No personal data in the plugin** | Your career materials, filled reference files, and delivered letters live in `career-data`, a separate skill the plugin never touches. Plugin updates carry no risk to your data. There is no second copy to keep in sync. |
 | **Regression-guarded** | Failure modes discovered in live runs are turned into explicit guards written into the relevant agents and skills. The QA agent runs as a mandatory gate after every plugin change — it checks each guard is still present and asserts structural integrity before a new build ships. |
 
@@ -68,7 +68,7 @@ The pipeline never skips a stage or back-fills properties it does not own. Statu
 - [[Standalone Capabilities|Standalone-Capabilities]] — LinkedIn coach, personal brand, career coach, update references, plugin builder, technical writer
 
 **Outputs & Operations**
-- [[Output Files|Output-Files]] · [[Update Prompts|Update-Prompts]] · [[State File and Crash Recovery|State-File-and-Crash-Recovery]] · [[Token Usage Tracking|Token-Usage-Tracking]]
+- [[Output Files|Output-Files]] · [[Update Prompts|Update-Prompts]] · [[Run Records and Cleanup|Run-Records-and-Cleanup]] · [[State File and Crash Recovery|State-File-and-Crash-Recovery]] · [[Token Usage Tracking|Token-Usage-Tracking]]
 
 **Reference & Architecture**
 - [[Architecture]] · [[External Connectors|External-Connectors]] · [[Capability Status|Capability-Status]]

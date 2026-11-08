@@ -7,28 +7,30 @@ The prefix defaults to `applications` (for example, `applications-2026-06-19`). 
 
 The company directory name is derived from the Notion Company property: lowercase, spaces to hyphens, non-alphanumeric characters stripped (for example, `"Acme Corp"` → `acme-corp`).
 
-## Files per role
+## What stays after a run
+
+At the end of every New Application, Edit, or Intake run (once every role is done), the pipeline files its reports, records the run, and deletes its scratch files. Until then, working files such as `_pipeline/`, `state.json`, and `halted-roles.json` stay in the run folder (an interrupted run keeps them: `state.json` is how it resumes). See [[Run Records and Cleanup|Run-Records-and-Cleanup]].
+
+**In each role folder (`<output_folder>/<prefix>-<date>/<company_dir>/`) only DOCX files remain:**
 
 | File | Description |
 |---|---|
 | `cv-<last-name>-<roletitle>-<company>-<monYYYY>.docx` | Tailored CV |
-| `coverletter-<last-name>-<roletitle>-<company>-<monYYYY>.docx` | Cover letter (always attempted; absent only when the letter-writer's Sufficiency Gate skipped the role) |
-| `he-cv-<last-name>-<roletitle>-<company>-<monYYYY>.docx` | Hebrew CV (if Languages includes Hebrew) |
-| `he-coverletter-<last-name>-<roletitle>-<company>-<monYYYY>.docx` | Hebrew cover letter (if Languages includes Hebrew) |
-| `feedback-<roletitle>-<company>-<monYYYY>.md` | Recruiter feedback |
-| `revision-log-<roletitle>-<company>-<monYYYY>.md` | Per-role revision log and validation results |
-| `update-prompt-<company>-<monYYYY>.md` | career-data update prompt (when Why I Want This Role qualifies). See [[Update Prompts|Update-Prompts]]. |
-| `_pipeline/` | Intermediate working files — not deliverables. Includes reviewer output, per-round gatekeeper violation files, per-round draft snapshots (`letter-draft-round-<n>.md`), `opener-derivation.txt` (which opening-bank variant the letter used, or why it deviated), `role-properties.md` (the property slice each agent reads instead of a Notion dump), and the extracted outline/template files. Kept for traceability. |
+| `coverletter-<last-name>-<roletitle>-<company>-<monYYYY>.docx` | Cover letter (absent only when the letter-writer's Sufficiency Gate skipped the role) |
+| `he-cv-...docx`, `he-coverletter-...docx` | Hebrew versions (if Languages includes Hebrew) |
 
-## Files per run
+**In the `agent-data` folder (flat, no subdirectories):**
 
 | File | Description |
 |---|---|
-| `state.json` | Crash recovery — roles that completed DOCX export. See [[State File and Crash Recovery|State-File-and-Crash-Recovery]]. |
-| `linkedin-updates-<YYYY-MM-DD>.md` | LinkedIn keyword gap analysis across all roles in this run |
+| `feedback-<company>-<role>-<date>.md` | Recruiter and review feedback for a role |
+| `revision-log-<company>-<date>.md` | Revision log, kept only for a flagged role (a flagged role's reason and delivered files are also in the run log) |
+| `linkedin-updates-<YYYY-MM-DD>.md` | LinkedIn keyword gap analysis across all roles in the run |
 | `revision-log-<YYYY-MM-DD>.md` | Run-level revision log |
-| `run-metrics-<date>.json` | Token usage and cost estimate (written by the Stop hook). See [[Token Usage Tracking|Token-Usage-Tracking]]. |
-| `halted-roles.json` | Flagged-roles ledger (legacy filename) — every role delivered with unresolved violations, with the step, the specific cap that was exhausted, and the delivered file paths. Flagged roles still deliver and still advance status; this file is where their state is recorded. |
+| `run-metrics-<date>.json` | Run structure written by the pipeline straight into `agent-data`; the Stop hook later adds the token counts and cost estimate. See [[Token Usage Tracking|Token-Usage-Tracking]]. |
+| `Applications Log.xlsx` | The run log, when you chose a workbook |
+
+`update-prompt-<company>-<monYYYY>.md` (career-data update prompts) are written as before. See [[Update Prompts|Update-Prompts]].
 
 ## DOCX production
 

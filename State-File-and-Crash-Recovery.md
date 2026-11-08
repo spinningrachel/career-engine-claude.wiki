@@ -22,3 +22,5 @@ This reads `state.json` from the most recent run folder and prints a table showi
 | state.json is complete and files are present but Notion shows `Interested` | Step 7c (Notion writeback) failed after state was written. Files are good. Manually set Status to `CV Ready for Review` in Notion and write the Draft Directory URL to the `Draft Directory` property. (Since 2026-07-17, flagged deliveries also advance status — so a completed role still showing `Interested` always means a writeback failure, never an intentional hold.) |
 
 All pipeline steps are stateless and safe to re-run. They overwrite the previous output intentionally.
+
+**Cleanup:** `state.json` is deleted at the end of a fully completed run (see [[Run Records and Cleanup|Run-Records-and-Cleanup]]). An interrupted run keeps it so the next run can resume.
